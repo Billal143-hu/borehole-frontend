@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | BoreholePro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-form">
+                <h2>Admin Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <div id="loginMessage" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Navigation -->
+        <nav class="admin-nav">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>Borehole<span>Pro</span> Admin</h2>
+                </div>
+                <div class="nav-menu">
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="admin-container">
+            <div class="sidebar">
+                <div class="sidebar-menu">
+                    <a href="#" class="sidebar-link active" data-tab="dashboard-tab">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="issues-tab">
+                        <i class="fas fa-exclamation-triangle"></i> Reported Issues
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="bookings-tab">
+                        <i class="fas fa-calendar-check"></i> Bookings
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="analytics-tab">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Dashboard Tab -->
+                <div id="dashboard-tab" class="tab-content active">
+                    <h1>Dashboard Overview</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pendingIssues">0</h3>
+                                <p>Pending Issues</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon total">
+                                <i class="fas fa-list-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalIssues">0</h3>
+                                <p>Total Issues</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bookings">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pendingBookings">0</h3>
+                                <p>Pending Bookings</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon completed">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="completedJobs">0</h3>
+                                <p>Completed Jobs</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Recent activity will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issues Tab -->
+                <div id="issues-tab" class="tab-content">
+                    <h1>Reported Issues</h1>
+                    <div class="filters">
+                        <select id="issueStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="in progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        <select id="issueUrgencyFilter">
+                            <option value="">All Urgency</option>
+                            <option value="emergency">Emergency</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                        </select>
+                    </div>
+                    <div id="issuesList" class="issues-list">
+                        <!-- Issues will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Bookings Tab -->
+                <div id="bookings-tab" class="tab-content">
+                    <h1>Service Bookings</h1>
+                    <div class="filters">
+                        <select id="bookingStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div id="bookingsList" class="bookings-list">
+                        <!-- Bookings will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analytics-tab" class="tab-content">
+                    <h1>Business Analytics</h1>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Issues by Type</h3>
+                            <div id="issuesByTypeChart" class="chart-container">
+                                <!-- Chart will be generated here -->
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Monthly Trends</h3>
+                            <div id="monthlyTrendsChart" class="chart-container">
+                                <!-- Chart will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Issue Detail Modal -->
+    <div id="issueModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Issue Details</h2>
+            <div id="issueDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Booking Detail Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Booking Details</h2>
+            <div id="bookingDetailContent"></div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

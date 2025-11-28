@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Borehole Issue | BoreholePro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Borehole<span>Pro</span></h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="report-issue.html" class="nav-link active">Report Issue</a>
+                <a href="book-service.html" class="nav-link">Book Service</a>
+                <a href="admin.html" class="nav-link admin-btn">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="form-section">
+        <div class="container">
+            <h1>Report Borehole Issue</h1>
+            <p>Fill out the form below to report your borehole issue. You can upload photos to help us understand the problem better.</p>
+            
+            <form id="issueForm" class="issue-form">
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Service Address *</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueType">Issue Type *</label>
+                    <select id="issueType" name="issueType" required>
+                        <option value="">Select Issue Type</option>
+                        <option value="pump failure">Pump Failure</option>
+                        <option value="low water pressure">Low Water Pressure</option>
+                        <option value="no water">No Water</option>
+                        <option value="water quality">Water Quality Issues</option>
+                        <option value="motor issue">Motor Problem</option>
+                        <option value="pipe leakage">Pipe Leakage</option>
+                        <option value="other">Other Issue</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="urgency">Urgency Level *</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="medium">Medium - Can wait 2-3 days</option>
+                        <option value="high">High - Need within 24 hours</option>
+                        <option value="emergency">Emergency - Need immediately</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Issue Description *</label>
+                    <textarea id="description" name="description" rows="5" required placeholder="Please describe the issue in detail..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="images">Upload Photos (Optional, max 5 images)</label>
+                    <input type="file" id="images" name="images" multiple accept="image/*">
+                    <small>You can upload multiple photos showing the issue</small>
+                </div>
+
+                <div id="imagePreview" class="image-preview"></div>
+
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-paper-plane"></i> Submit Issue Report
+                </button>
+            </form>
+
+            <div id="message" class="message"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BoreholePro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/report.js"></script>
+</body>
+</html>
